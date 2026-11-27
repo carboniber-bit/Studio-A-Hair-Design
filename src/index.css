@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-grafite: #232226;   /* fachada */
+  --color-magenta: #c4006a;   /* logo */
+  --color-magenta-escuro: #99004f;
+  --color-rosa: #ff8fc4;      /* texto de destaque sobre grafite */
+  --color-nevoa: #f5eaf1;
+  --color-porcelana: #fcfafb;
+  --color-cinza: #5d5961;
+  --font-titulo: 'Zilla Slab', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-porcelana text-grafite font-sans text-base leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-titulo font-bold; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; }
+  :focus-visible { outline: 3px solid var(--color-magenta); outline-offset: 3px; }
+  .escuro :focus-visible { outline-color: var(--color-rosa); }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200;
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn-magenta { @apply btn bg-magenta text-white hover:bg-magenta-escuro; }
+  .btn-linha { @apply btn border-2 border-current hover:bg-white/10; }
+}
+
+dialog::backdrop { background: rgb(20 19 22 / 0.92); }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
